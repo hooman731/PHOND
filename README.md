@@ -16,6 +16,7 @@ Code repository associated with the **PHOND** research project on Persian hate s
 | `finetune_parsbert.py` | Fine-tuned ParsBERT with the network features | Sections 6.1 and 6.2 |
 | `finetune_bertweetfa.py` | Fine-tuned BERTweet-FA with the network features | Sections 6.1 and 6.2 |
 | `Experiment_P2_LLM.ipynb` | Phase 2 LLM-based experiments | Table 7, Appendix B |
+| `phond_eval_400.py` | Supervised and language models on the 400 texts of the reliability study, against the released labels and the labels of the second annotator | Table 8, Section 6.2 |
 
 ## Data
 
@@ -54,15 +55,20 @@ python homophily_pps.py --csv phond.csv --edges edges.csv --pps pps.csv
 python network_ablation.py --csv phond.csv --edges edges.csv
 python finetune_parsbert.py --csv phond.csv --edges edges.csv
 python finetune_bertweetfa.py --csv phond.csv --edges edges.csv
+python phond_eval_400.py --data phond.csv --edges edges.csv --sample sample.csv --annot annotator2.csv
 ```
+
+`homophily_pps.py` takes the file of the PPS stage. `sample.csv` holds the 400 texts of Section 4.4 with the columns `Id`, `Text`, `classification` and `hate_class`, and `annotator2.csv` holds the labels of the second annotator for the same texts, in the same order, with the columns `classification` and `hate_class`. `phond_eval_400.py` makes any prediction it does not find by running the scripts above and by sending only these 400 texts to OpenRouter. On its first run, `prompting_ablation.py` installs the library versions of the annotation encoder in a separate folder. Every setting in the `CONFIG` of a script can be changed on the command line, and `--help` lists them.
+
+The OpenRouter key goes in `API_KEY` in `Tag_Analysis.ipynb`. `Experiment_P2_LLM.ipynb` reads it from Colab Secrets as `OPENROUTER_API_KEY`, and `prompting_ablation.py` and `phond_eval_400.py` read it from the environment variable of the same name or from Colab Secrets.
 
 ## Code Availability
 
 The source code associated with the PHOND study is publicly available in this repository.
 
-The version associated with the paper is permanently archived on Zenodo:
+Every release of this repository is archived on Zenodo. The following DOI refers to all versions and resolves to the latest one:
 
-**DOI:** https://doi.org/10.5281/zenodo.22642668
+**DOI:** https://doi.org/10.5281/zenodo.22642667
 
 ## License
 
